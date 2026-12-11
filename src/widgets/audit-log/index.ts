@@ -1,1 +1,1 @@
-export { AuditLog } from './AuditLog';
+export { AuditLog } from './ui/AuditLog';

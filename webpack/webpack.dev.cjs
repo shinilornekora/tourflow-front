@@ -17,7 +17,7 @@ module.exports = merge(common, {
     proxy: [
       {
         context: ['/api'],
-        target: process.env.VITE_GATEWAY_URL || 'http://localhost:8080',
+        target: process.env.GATEWAY_URL || 'http://localhost:8080',
         changeOrigin: true,
       },
     ],

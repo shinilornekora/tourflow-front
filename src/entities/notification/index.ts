@@ -1,11 +1,6 @@
 export {
-  $items,
-  $unread,
-  allRead,
-  listQuery,
-  notificationRead,
-  notificationsRequested,
-  pollTick,
-  unreadQuery,
-  unreadRequested,
-} from './model';
+  notificationApi,
+  UNREAD_POLL_MS,
+  useNotificationsQuery,
+  useUnreadCountQuery,
+} from './api/notificationApi';

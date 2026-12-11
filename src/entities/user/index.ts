@@ -1,1 +1,2 @@
-export { $users, managersQuery, userChanged, usersQuery, usersRequested, type UsersFilter } from './model';
+export { userApi, useUsersQuery, type UsersFilter } from './api/userApi';
+export { userChanged } from './model/cache';

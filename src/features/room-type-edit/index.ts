@@ -1,2 +1,2 @@
-export { RoomTypeEditButton, RoomTypeEditor } from './RoomTypeEditor';
-export { $roomEditor, roomEditorClosed, roomEditorOpened, saveRoom } from './model';
+export { RoomTypeEditButton } from './ui/RoomTypeEditButton';
+export { RoomTypeEditor } from './ui/RoomTypeEditor';

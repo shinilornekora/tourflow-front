@@ -1,2 +1,1 @@
-export { HotelManagers } from './HotelManagers';
-export { assignManager, removeManager } from './model';
+export { HotelManagers } from './ui/HotelManagers';

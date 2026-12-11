@@ -1,9 +1,2 @@
-export { FiltersForm } from './FiltersForm';
-export {
-  $filters,
-  filterChanged,
-  filtersReset,
-  initialFilters,
-  searchSubmitted,
-  type Filters,
-} from './model';
+export { FiltersForm } from './ui/FiltersForm';
+export { initialFilters, SORT_OPTIONS, type Filters } from './model/filters';

@@ -45,6 +45,19 @@ describe('вход и регистрация', () => {
     renderApp('/', { as: 'customer' });
     await user.click(await screen.findByRole('button', { name: 'Выйти' }));
     expect(await screen.findByRole('link', { name: 'Войти' })).toBeInTheDocument();
+    // кэш RTK Query сброшен, но каталог перезапрашивается и виден гостю
+    expect(await screen.findByRole('link', { name: 'Морской бриз' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Мои заказы' })).not.toBeInTheDocument();
+  });
+
+  it('почту без @ форма входа не отправляет', async () => {
+    const user = userEvent.setup();
+    renderApp('/login');
+    await user.type(await screen.findByLabelText('Email'), 'anna.example.com');
+    await user.type(screen.getByLabelText('Пароль'), 'password1');
+    await user.click(screen.getByRole('button', { name: 'Войти' }));
+    expect(await screen.findByText(/корректный email/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Вход' })).toBeInTheDocument();
   });
 
   it('неизвестный адрес показывает страницу 404', async () => {

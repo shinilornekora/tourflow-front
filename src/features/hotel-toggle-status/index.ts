@@ -1,2 +1,1 @@
-export { ToggleStatusButton } from './ToggleStatusButton';
-export { setStatus } from './model';
+export { ToggleStatusButton } from './ui/ToggleStatusButton';

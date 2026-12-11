@@ -1,26 +1,25 @@
 import { Link, useParams } from 'react-router-dom';
-import { useGate, useUnit } from 'effector-react';
-import { $details, HotelInfo, detailsQuery } from '@/entities/hotel';
+import { errorMessage } from '@/shared/api';
+import { HotelInfo, useHotelDetailsQuery } from '@/entities/hotel';
 import { RoomOffers } from '@/widgets/room-offers';
 import { Alert, Spinner } from '@/shared/ui';
-import { HotelGate } from './model';
 
 export default function HotelPage() {
   const { id = '' } = useParams();
+  // key: при переходе на другой отель форма дат и выбор номера начинаются заново.
   return <Hotel key={id} id={id} />;
 }
 
 function Hotel({ id }: { id: string }) {
-  useGate(HotelGate, { id });
-  const [details, error] = useUnit([$details, detailsQuery.$error]);
+  const { data: details, error, isLoading } = useHotelDetailsQuery(id);
 
   if (error)
     return (
       <div className="page">
-        <Alert>{error}</Alert>
+        <Alert>{errorMessage(error)}</Alert>
       </div>
     );
-  if (!details || details.hotel.id !== id) return <Spinner />;
+  if (isLoading || !details) return <Spinner />;
 
   return (
     <div className="page stack">

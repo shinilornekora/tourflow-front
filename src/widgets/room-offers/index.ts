@@ -1,1 +1,2 @@
-export { RoomOffers, visibleOffers } from './RoomOffers';
+export { RoomOffers } from './ui/RoomOffers';
+export { visibleOffers } from './lib/visibleOffers';

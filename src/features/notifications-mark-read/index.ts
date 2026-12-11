@@ -1,2 +1,1 @@
-export { MarkAllReadButton, MarkReadButton } from './buttons';
-export { markAllRead, markRead } from './model';
+export { MarkAllReadButton, MarkReadButton } from './ui/buttons';

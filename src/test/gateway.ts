@@ -1,7 +1,7 @@
 // Фейковый gateway TourFlow на MSW: in-memory состояние и обработчики,
 // повторяющие контракты бэкенда (см. tourflow/backend/internal/*/api).
 import { http, HttpResponse } from 'msw';
-import type { Hotel, Notification, Reservation, RoomType, Session, User } from '@/shared/api/types';
+import type { Hotel, Notification, Reservation, RoomType, Session, User } from '@/shared/api';
 import { hotel, notification, reservation, roomType, users } from './fixtures';
 
 type DbUser = User & { password: string };

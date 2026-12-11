@@ -1,6 +1,6 @@
 name: Deploy demo to GitHub Pages
 
-# Демо без бэкенда: фронт собирается в режиме VITE_MOCK=1 (MSW в браузере)
+# Демо без бэкенда: фронт собирается webpack в режиме MOCK=1 (MSW в браузере)
 # и выкладывается в ветку gh-pages → https://shinilornekora.github.io/tourflow-front/
 on:
   push:

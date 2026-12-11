@@ -16,5 +16,4 @@ jobs:
       - run: npm run check # tsc + eslint + prettier
       - run: npm run test:unit
       - run: npm run test:integration
-      - run: npm run build # webpack (основной сборщик)
-      - run: npm run build:vite # vite (второй конфиг для сравнения)
+      - run: npm run build # webpack

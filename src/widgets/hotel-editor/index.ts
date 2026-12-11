@@ -1,1 +1,1 @@
-export { HotelEditor } from './HotelEditor';
+export { HotelEditor } from './ui/HotelEditor';

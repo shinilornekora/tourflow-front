@@ -1,2 +1,1 @@
-export { ArchiveRoomTypeButton } from './ArchiveButton';
-export { setRoomStatus } from './model';
+export { ArchiveRoomTypeButton } from './ui/ArchiveButton';

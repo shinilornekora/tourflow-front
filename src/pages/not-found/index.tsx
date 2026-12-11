@@ -1,4 +1,5 @@
 import { Link, isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { BASE_URL } from '@/shared/config/env';
 import { Card } from '@/shared/ui';
 
 export function NotFoundPage() {
@@ -38,7 +39,7 @@ export function ErrorPage() {
       <Card>
         <h1>Что-то пошло не так</h1>
         <p className="muted">{text}</p>
-        <a href={import.meta.env.BASE_URL}>На главную</a>
+        <a href={BASE_URL}>На главную</a>
       </Card>
     </div>
   );

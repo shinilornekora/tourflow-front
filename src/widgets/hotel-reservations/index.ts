@@ -1,2 +1,1 @@
-export { HotelReservations } from './HotelReservations';
-export { $list, filtersApplied, listQuery } from './model';
+export { HotelReservations } from './ui/HotelReservations';

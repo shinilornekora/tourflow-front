@@ -61,7 +61,7 @@ describe('администратор', () => {
     const role = await screen.findByLabelText('Роль anna@example.com');
     await user.selectOptions(role, 'hotel_manager');
     await waitFor(() => expect(db.users.find((u) => u.id === 'u-cust')?.role).toBe('hotel_manager'));
-    expect(role).toHaveValue('hotel_manager');
+    await waitFor(() => expect(role).toHaveValue('hotel_manager'));
   });
 
   it('админ не может бронировать номера', async () => {

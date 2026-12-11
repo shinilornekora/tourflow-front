@@ -1,15 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApiError } from '@/shared/api/client';
-import {
-  errorFields,
-  errorMessage,
-  formatDate,
-  formatMoney,
-  isPast,
-  isoDay,
-  nightsBetween,
-  plural,
-} from './format';
+import { formatDate, formatMoney, isPast, isoDay, nightsBetween, plural } from './format';
 
 describe('format', () => {
   it('форматирует копейки в рубли без дробной части', () => {
@@ -45,13 +35,5 @@ describe('format', () => {
   it('бронь в прошлом, если выезд не позже сегодняшнего дня', () => {
     expect(isPast('2026-01-01', '2026-01-01')).toBe(true);
     expect(isPast('2026-01-02', '2026-01-01')).toBe(false);
-  });
-
-  it('достаёт текст и поля ошибки API', () => {
-    const e = new ApiError(422, 'validation', 'Проверьте поля', { email: 'занят' });
-    expect(errorMessage(e)).toBe('Проверьте поля');
-    expect(errorFields(e)).toEqual({ email: 'занят' });
-    expect(errorMessage('x')).toBe('Неизвестная ошибка');
-    expect(errorFields(new Error('x'))).toEqual({});
   });
 });
