@@ -12,6 +12,9 @@ const resolver = path.join(path.dirname(fileURLToPath(import.meta.url)), 'eslint
 
 export default tseslint.config(
   { ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'public/mockServiceWorker.js'] },
+  // Комментарии eslint-disable в коде не действуют (и сами считаются ошибкой):
+  // правила нельзя «выключить» точечно, только исправить код.
+  { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' } },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -27,6 +30,19 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       '@typescript-eslint/consistent-type-imports': 'error',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
+      // Требования курсовой: строгая типизация и только функциональные компоненты.
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/ban-ts-comment': [
+        'error',
+        { 'ts-ignore': true, 'ts-nocheck': true, 'ts-expect-error': true, 'ts-check': false },
+      ],
+      'react/prefer-stateless-function': 'error',
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'ClassDeclaration', message: 'Классы запрещены — используйте функции и хуки.' },
+        { selector: 'ClassExpression', message: 'Классы запрещены — используйте функции и хуки.' },
+        { selector: 'ThisExpression', message: 'this запрещён — используйте функции и хуки.' },
+      ],
     },
   },
   // Feature-Sliced Design: слой импортирует только нижележащие слои,
@@ -81,7 +97,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['webpack/**/*.cjs', 'eslint-resolver.cjs'],
+    files: ['webpack/**/*.cjs', 'scripts/**/*.cjs', 'eslint-resolver.cjs'],
     languageOptions: { globals: globals.node, sourceType: 'commonjs' },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },

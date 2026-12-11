@@ -1,20 +1,12 @@
-import { useEffect } from 'react';
-import { useUnit } from 'effector-react';
-import { $items, listQuery, notificationsRequested } from '@/entities/notification';
+import { errorMessage } from '@/shared/api';
+import { useNotificationsQuery } from '@/entities/notification';
 import { MarkAllReadButton, MarkReadButton } from '@/features/notifications-mark-read';
 import { formatDateTime } from '@/shared/lib/format';
 import { Alert, Empty, Spinner } from '@/shared/ui';
 
 export default function NotificationsPage() {
-  const [items, pending, error, load] = useUnit([
-    $items,
-    listQuery.$pending,
-    listQuery.$error,
-    notificationsRequested,
-  ]);
-  useEffect(() => {
-    load();
-  }, [load]);
+  const { data, isLoading, error } = useNotificationsQuery();
+  const items = data?.items ?? [];
 
   return (
     <div className="page stack" style={{ maxWidth: 760 }}>
@@ -22,8 +14,8 @@ export default function NotificationsPage() {
         <h1 style={{ margin: 0 }}>Уведомления</h1>
         <MarkAllReadButton />
       </div>
-      {error && <Alert>{error}</Alert>}
-      {pending && items.length === 0 ? (
+      {error && <Alert>{errorMessage(error)}</Alert>}
+      {isLoading ? (
         <Spinner />
       ) : items.length === 0 ? (
         <Empty>Уведомлений пока нет</Empty>

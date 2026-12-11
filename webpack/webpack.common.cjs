@@ -1,14 +1,14 @@
 // Общая часть конфигурации webpack: вход, TypeScript, алиасы, ассеты, HTML.
-// Код приложения общий с Vite (vite.config.ts) — это второй сборщик для сравнения.
+// Webpack — единственный сборщик проекта (dev-сервер и продакшен-сборка).
 const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 
 const root = path.resolve(__dirname, '..');
-// Те же переменные, что и у Vite: VITE_MOCK=1 — демо без бэкенда, VITE_BASE — подпапка.
-const base = process.env.VITE_BASE || '/';
-const mock = process.env.VITE_MOCK || '';
+// MOCK=1 — демо без бэкенда (MSW в браузере), PUBLIC_PATH — подпапка (GitHub Pages).
+const base = process.env.PUBLIC_PATH || '/';
+const mock = process.env.MOCK || '';
 
 module.exports = {
   entry: path.join(root, 'src/main.tsx'),
@@ -38,11 +38,10 @@ module.exports = {
     ],
   },
   plugins: [
-    // Код использует import.meta.env (стиль Vite) — подставляем значения при сборке.
+    // Подставляем значения переменных окружения в код при сборке (см. src/shared/config/env.ts).
     new webpack.DefinePlugin({
-      'import.meta.env.VITE_MOCK': JSON.stringify(mock),
-      'import.meta.env.BASE_URL': JSON.stringify(base),
-      'import.meta.env.MODE': JSON.stringify(process.env.NODE_ENV || 'development'),
+      'process.env.MOCK': JSON.stringify(mock),
+      'process.env.PUBLIC_PATH': JSON.stringify(base),
     }),
     new HtmlWebpackPlugin({
       template: path.join(__dirname, 'index.html'),

@@ -1,6 +1,7 @@
 // Демо-режим (GitHub Pages и `npm run dev:mock`): бэкенд эмулируется прямо в браузере
 // через MSW — те же обработчики, что и в интеграционных тестах. Состояние «базы»
 // сохраняется в localStorage, поэтому брони и вход переживают перезагрузку страницы.
+import { BASE_URL } from '@/shared/config/env';
 import { createDb, db, handlers, project, replaceDb, type Db } from '@/test/gateway';
 import { hotel, reservation, roomType } from '@/test/fixtures';
 import { isoDay } from '@/shared/lib/format';
@@ -193,8 +194,8 @@ export async function startDemo() {
     onUnhandledRequest: 'bypass',
     quiet: true,
     serviceWorker: {
-      url: `${import.meta.env.BASE_URL}mockServiceWorker.js`,
-      options: { scope: import.meta.env.BASE_URL },
+      url: `${BASE_URL}mockServiceWorker.js`,
+      options: { scope: BASE_URL },
     },
   });
 }

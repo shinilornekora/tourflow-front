@@ -1,5 +1,4 @@
 import type { Money, ReservationStatus, Role } from '@/shared/api/types';
-import { ApiError } from '@/shared/api/client';
 
 const rub = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
 
@@ -58,14 +57,4 @@ export const statusLabel: Record<ReservationStatus, string> = {
 /** Бронь «в истории», если она отменена или дата выезда уже прошла. */
 export function isPast(checkOut: string, today: string = isoDay()): boolean {
   return checkOut <= today;
-}
-
-export function errorMessage(e: unknown): string {
-  if (e instanceof ApiError) return e.message;
-  if (e instanceof Error) return e.message;
-  return 'Неизвестная ошибка';
-}
-
-export function errorFields(e: unknown): Record<string, string> {
-  return e instanceof ApiError ? e.fields : {};
 }

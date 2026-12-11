@@ -1,8 +1,10 @@
-import type { Hotel, Notification, Reservation, RoomType, User } from '@/shared/api/types';
+import type { Hotel, Notification, Reservation, RoomType, User } from '@/shared/api';
 
 const now = '2026-11-01T10:00:00Z';
 
-export const users: Record<string, User & { password: string }> = {
+type DemoUser = User & { password: string };
+
+export const users = {
   customer: {
     id: 'u-cust',
     email: 'anna@example.com',
@@ -33,7 +35,7 @@ export const users: Record<string, User & { password: string }> = {
     version: 1,
     password: 'password1',
   },
-};
+} satisfies Record<string, DemoUser>;
 
 export const hotel = (over: Partial<Hotel> = {}): Hotel => ({
   id: 'h-sea',
