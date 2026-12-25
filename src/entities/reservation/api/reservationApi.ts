@@ -33,8 +33,8 @@ export const reservationApi = baseApi.injectEndpoints({
      * Отмена брони — общая команда для клиента (до дня заезда) и персонала
      * (до дня выезда, с причиной). Правила проверяет сервер, UI их повторяет.
      */
-    cancelReservation: build.mutation<Reservation, { id: string; reason: string }>({
-      query: ({ id, reason }) => ({ url: `/reservations/${id}/cancel`, method: 'POST', body: { reason } }),
+    cancelReservation: build.mutation<Reservation, { id: string; hotel_id: string; reason: string }>({
+      query: ({ id, ...body }) => ({ url: `/reservations/${id}/cancel`, method: 'POST', body }),
       invalidatesTags: ['Reservation', 'Summary', 'Availability', 'Audit', 'Notification'],
       // Модель чтения узнает об отмене позже — запоминаем ответ команды.
       async onQueryStarted(_arg, { dispatch, queryFulfilled }) {

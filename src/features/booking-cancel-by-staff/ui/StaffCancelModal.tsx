@@ -19,7 +19,7 @@ export function StaffCancelModal({ r, onClose }: { r: Reservation; onClose: () =
   const reason = watch('reason');
 
   const onSubmit = handleSubmit(async (values) => {
-    const ok = await cancel({ id: r.id, reason: values.reason.trim() })
+    const ok = await cancel({ id: r.id, hotel_id: r.hotel_id, reason: values.reason.trim() })
       .unwrap()
       .then(() => true)
       .catch(() => false);

@@ -16,7 +16,7 @@ export function CancelBookingModal({ r, onClose }: { r: Reservation; onClose: ()
   } = useForm<Values>({ defaultValues: { reason: '' } });
 
   const onSubmit = handleSubmit(async ({ reason }) => {
-    const ok = await cancel({ id: r.id, reason: reason.trim() })
+    const ok = await cancel({ id: r.id, hotel_id: r.hotel_id, reason: reason.trim() })
       .unwrap()
       .then(() => true)
       .catch(() => false);

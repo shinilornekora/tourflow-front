@@ -19,6 +19,7 @@ const selection: Selection = {
     price_per_night: { amount: 100, currency: 'RUB' },
     total_price: { amount: 200, currency: 'RUB' },
   },
+  hotelId: 'h-sea',
   hotelName: 'Морской бриз',
   check_in: '2099-03-01',
   check_out: '2099-03-03',

@@ -4,6 +4,8 @@ import { reservationCommitted } from '@/entities/reservation';
 export interface BookInput {
   /** Ключ идемпотентности: повтор запроса с тем же ключом вернёт ту же бронь. */
   key: string;
+  /** Отель — ключ шардирования booking: по нему сервер выбирает базу. */
+  hotel_id: string;
   room_type_id: string;
   check_in: string;
   check_out: string;

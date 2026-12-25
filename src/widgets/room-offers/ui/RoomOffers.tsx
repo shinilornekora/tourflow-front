@@ -45,7 +45,7 @@ export function RoomOffers({ details }: { details: HotelDetails }) {
                 stay={stay}
                 hotelId={hotel.id}
                 amenities={room_types.find((r) => r.id === o.room_type_id)?.amenities ?? []}
-                onBook={() => setSelected({ offer: o, hotelName: hotel.name, ...stay })}
+                onBook={() => setSelected({ offer: o, hotelId: hotel.id, hotelName: hotel.name, ...stay })}
               />
             ))}
           </section>

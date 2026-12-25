@@ -18,6 +18,7 @@ export function BookingModal({ selection: sel, onClose }: { selection: Selection
   const confirm = () => {
     void book({
       key,
+      hotel_id: sel.hotelId,
       room_type_id: sel.offer.room_type_id,
       check_in: sel.check_in,
       check_out: sel.check_out,
